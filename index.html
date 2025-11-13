@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generador profesional de códigos QR personalizados">
+    <title>QR Generator Pro - Generador de Códigos QR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #4D94FF;
+            --secondary: #6E56CF;
+            --success: #30A46C;
+            --danger: #E5484D;
+            --warning: #F76B15;
+            
+            /* Escala de grises profesional */
+            --gray-1: #FCFCFD;
+            --gray-2: #F9F9FB;
+            --gray-3: #EFF0F3;
+            --gray-4: #E7E8EC;
+            --gray-5: #E0E1E6;
+            --gray-6: #D8D9E0;
+            --gray-7: #CDCED7;
+            --gray-8: #B9BBC6;
+            --gray-9: #8B8D98;
+            --gray-10: #80828D;
+            --gray-11: #62636C;
+            --gray-12: #1E1F24;
+            
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAFA;
+            --bg-tertiary: #F5F5F5;
+            
+            --text-primary: #1E1F24;
+            --text-secondary: #62636C;
+            --text-tertiary: #8B8D98;
+            
+            --border-light: #E7E8EC;
+            --border-medium: #D8D9E0;
+            --border-dark: #CDCED7;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.16);
+            
+            --radius-xs: 4px;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header elegante y minimalista */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            box-shadow: var(--shadow-md);
+            color: white;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            font-weight: 400;
+        }
+
+        /* Grid principal limpio */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 340px;
+            gap: 1.5rem;
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* Paneles con diseño limpio y profesional */
+        .panel {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .panel:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-medium);
+        }
+
+        .panel h2 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel h2::before {
+            content: '';
+            width: 3px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .panel h3 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 1.5rem 0 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .panel h3::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background: var(--gray-6);
+            border-radius: 2px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Templates minimalistas */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .template-btn {
+            padding: 0.75rem 0.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.375rem;
+            justify-content: center;
+            min-height: 56px;
+        }
+
+        .template-btn:hover {
+            background: var(--gray-2);
+            border-color: var(--border-medium);
+        }
+
+        .template-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .template-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 1rem 0;
+        }
+
+        /* Form groups profesional */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.8125rem;
+        }
+
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-group textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            border: 1px dashed var(--border-medium);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-secondary);
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: var(--primary);
+            background: var(--gray-2);
+        }
+
+        .form-group input[type="range"] {
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--gray-4);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .form-group input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-preview {
+            margin-top: 0.75rem;
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .logo-preview img {
+            max-width: 80px;
+            max-height: 80px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Botones profesionales */
+        .btn {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-success:hover {
+            background: #2B9A65;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-2);
+            border-color: var(--border-medium);
+        }
+
+        /* Tabs limpios */
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1.25rem;
+            background: var(--bg-secondary);
+            padding: 0.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Color mode buttons limpio */
+        .color-mode-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mode-btn {
+            padding: 0.625rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+
+        .mode-btn:hover {
+            background: var(--gray-2);
+            border-color: var(--border-medium);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Color grid limpio */
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group input[type="color"] {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-primary);
+            padding: 2px;
+        }
+
+        .form-group input[type="color"]:hover {
+            border-color: var(--primary);
+        }
+
+        /* Style buttons minimalista */
+        .style-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .corner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .style-btn,
+        .corner-btn {
+            padding: 0.625rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+
+        .style-btn:hover,
+        .corner-btn:hover {
+            background: var(--gray-2);
+            border-color: var(--border-medium);
+            color: var(--text-primary);
+        }
+
+        .style-btn.active,
+        .corner-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Preview panel elegante */
+        .preview-container {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            margin-bottom: 1rem;
+            position: relative;
+            border: 1px solid var(--border-light);
+        }
+
+        .preview-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    var(--border-light) 20px,
+                    var(--border-light) 21px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 20px,
+                    var(--border-light) 20px,
+                    var(--border-light) 21px
+                );
+            opacity: 0.4;
+            border-radius: var(--radius-lg);
+        }
+
+        #qr-canvas {
+            position: relative;
+            z-index: 1;
+            animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #qr-canvas canvas {
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        #qr-canvas canvas:hover {
+            box-shadow: var(--shadow-xl);
+        }
+
+        .download-buttons {
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            font-size: 0.8125rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .info-box::before {
+            content: '💡';
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animations suaves */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .app-footer {
+            background: linear-gradient(to bottom, transparent, var(--gray-2));
+            border-top: 1px solid var(--gray-3);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .copyright {
+            font-size: 0.875rem;
+            color: var(--gray-9);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive profesional */
+        @media (max-width: 1400px) {
+            .main-grid {
+                grid-template-columns: 280px 1fr 340px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 0.875rem;
+            }
+
+            .logo {
+                width: 36px;
+                height: 36px;
+                font-size: 1.25rem;
+            }
+
+            .panel {
+                padding: 1.25rem;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-grid,
+            .style-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #toast-container {
+                top: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+            }
+
+            .preview-container {
+                padding: 1.5rem;
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .header-title {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-title">
+                <div class="logo">QR</div>
+                <h1>QR Generator Pro</h1>
+            </div>
+            <p>Crea códigos QR personalizados con estilo profesional</p>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Panel Izquierdo: Plantillas y Contenido -->
+            <aside class="panel">
+                <h2>Plantillas</h2>
+                
+                <div class="templates-grid">
+                    <button class="template-btn active" data-template="modern">
+                        <span class="template-name">Moderno</span>
+                    </button>
+                    <button class="template-btn" data-template="elegant">
+                        <span class="template-name">Elegante</span>
+                    </button>
+                    <button class="template-btn" data-template="vibrant">
+                        <span class="template-name">Vibrante</span>
+                    </button>
+                    <button class="template-btn" data-template="minimal">
+                        <span class="template-name">Minimalista</span>
+                    </button>
+                    <button class="template-btn" data-template="ocean">
+                        <span class="template-name">Océano</span>
+                    </button>
+                    <button class="template-btn" data-template="sunset">
+                        <span class="template-name">Atardecer</span>
+                    </button>
+                    <button class="template-btn" data-template="forest">
+                        <span class="template-name">Bosque</span>
+                    </button>
+                    <button class="template-btn" data-template="royal">
+                        <span class="template-name">Real</span>
+                    </button>
+                    <button class="template-btn" data-template="candy">
+                        <span class="template-name">Caramelo</span>
+                    </button>
+                    <button class="template-btn" data-template="midnight">
+                        <span class="template-name">Medianoche</span>
+                    </button>
+                    <button class="template-btn" data-template="neon">
+                        <span class="template-name">Neón</span>
+                    </button>
+                    <button class="template-btn" data-template="rose">
+                        <span class="template-name">Rosa</span>
+                    </button>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3>Contenido</h3>
+                <div class="form-group">
+                    <label for="qr-text">URL o Texto</label>
+                    <textarea id="qr-text" rows="3" placeholder="https://ejemplo.com"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="logo-file">Logo (opcional)</label>
+                    <input type="file" id="logo-file" accept="image/*">
+                    <div id="logo-preview" class="logo-preview hidden">
+                        <img id="logo-img" src="" alt="Logo">
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="btn btn-primary">
+                    <span>Generar QR</span>
+                </button>
+            </aside>
+
+            <!-- Panel Central: Personalización -->
+            <section class="panel">
+                <h2>Personalización</h2>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="colors">Colores</button>
+                    <button class="tab" data-tab="style">Estilo</button>
+                    <button class="tab" data-tab="advanced">Avanzado</button>
+                </div>
+
+                <!-- Tab Colores -->
+                <div class="tab-content active" data-content="colors">
+                    <div class="form-group">
+                        <label>Modo de Color</label>
+                        <div class="color-mode-buttons">
+                            <button class="mode-btn active" data-mode="solid">
+                                Color Sólido
+                            </button>
+                            <button class="mode-btn" data-mode="gradient">
+                                Degradado
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="solid-colors">
+                        <div class="color-grid">
+                            <div class="form-group">
+                                <label for="qr-color">Color QR</label>
+                                <input type="color" id="qr-color" value="#000000">
+                            </div>
+                            <div class="form-group">
+                                <label for="bg-color">Fondo</label>
+                                <input type="color" id="bg-color" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gradient-colors" class="hidden">
+                        <div class="color-grid">
+                            <div class="form-group">
+                                <label for="gradient-start">Color Inicio</label>
+                                <input type="color" id="gradient-start" value="#667eea">
+                            </div>
+                            <div class="form-group">
+                                <label for="gradient-end">Color Final</label>
+                                <input type="color" id="gradient-end" value="#764ba2">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradient-type">Tipo de Degradado</label>
+                            <select id="gradient-type">
+                                <option value="linear">Lineal</option>
+                                <option value="radial">Radial</option>
+                                <option value="linear-diagonal">Diagonal</option>
+                                <option value="linear-horizontal">Horizontal</option>
+                                <option value="linear-vertical">Vertical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradient-angle">Ángulo (solo lineal)</label>
+                            <input type="range" id="gradient-angle" min="0" max="360" value="135" step="15">
+                            <span id="angle-value" style="font-size: 0.75rem; color: var(--text-tertiary);">135°</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="bg-color-gradient">Color Fondo</label>
+                            <input type="color" id="bg-color-gradient" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Estilo -->
+                <div class="tab-content" data-content="style">
+                    <div class="form-group">
+                        <label>Estilo de Puntos</label>
+                        <div class="style-grid">
+                            <button class="style-btn active" data-style="square">Cuadrado</button>
+                            <button class="style-btn" data-style="dots">Puntos</button>
+                            <button class="style-btn" data-style="rounded">Redondeado</button>
+                            <button class="style-btn" data-style="extra-rounded">Extra Redondo</button>
+                            <button class="style-btn" data-style="classy">Elegante</button>
+                            <button class="style-btn" data-style="smooth">Suave</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estilo de Esquinas</label>
+                        <div class="corner-grid">
+                            <button class="corner-btn active" data-corner="square">Cuadrado</button>
+                            <button class="corner-btn" data-corner="rounded">Redondeado</button>
+                            <button class="corner-btn" data-corner="extra-rounded">Extra Redondo</button>
+                            <button class="corner-btn" data-corner="dot">Punto</button>
+                            <button class="corner-btn" data-corner="classy-rounded">Elegante</button>
+                            <button class="corner-btn" data-corner="leaf">Hoja</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dot-scale">Escala de Puntos: <span id="dot-scale-value">100</span>%</label>
+                        <input type="range" id="dot-scale" min="50" max="100" value="100" step="5">
+                    </div>
+                </div>
+
+                <!-- Tab Avanzado -->
+                <div class="tab-content" data-content="advanced">
+                    <div class="form-group">
+                        <label for="qr-size">Tamaño: <span id="size-value">300</span>px</label>
+                        <input type="range" id="qr-size" min="200" max="800" value="300" step="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-margin">Margen: <span id="margin-value">10</span>px</label>
+                        <input type="range" id="qr-margin" min="0" max="50" value="10" step="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="error-level">Corrección de Errores</label>
+                        <select id="error-level">
+                            <option value="L">Bajo (7%)</option>
+                            <option value="M" selected>Medio (15%)</option>
+                            <option value="Q">Alto (25%)</option>
+                            <option value="H">Muy Alto (30%)</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Vista Previa -->
+            <aside class="panel">
+                <h2>Vista Previa</h2>
+                
+                <div class="preview-container">
+                    <div id="qr-canvas"></div>
+                </div>
+
+                <div class="download-buttons">
+                    <button id="download-png" class="btn btn-success">
+                        <span>Descargar PNG</span>
+                    </button>
+                    <button id="download-svg" class="btn btn-secondary">
+                        <span>Descargar SVG</span>
+                    </button>
+                </div>
+
+                <div class="info-box">
+                    <strong>Tip:</strong> SVG es mejor para impresión, PNG para web
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <img src="logo.png" alt="ByKaizenES Logo" class="footer-logo">
+            <p class="copyright">© 2025 ByKaizenES. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Librería QR -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
